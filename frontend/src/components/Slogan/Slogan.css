@@ -1,4 +1,92 @@
-.slogan { padding-top: 110px; padding-bottom: 110px; text-align: center; }
-.slogan h2 { max-width: 1200px; margin: 0 auto; color: #003747; font: italic 800 clamp(35px,5vw,70px)/1.08 Barlow Condensed,sans-serif; text-transform: uppercase; }
-.slogan p { margin: 85px 0 0; color: #42546a; font: 700 clamp(25px,3vw,42px) Barlow Condensed,sans-serif; }
-@media(max-width:700px) { .slogan { padding-top: 70px; padding-bottom: 70px; } .slogan p { margin-top: 45px; } }
+.slogan {
+  background: #fff;
+  padding: 70px 24px 60px;
+}
+
+.slogan__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.slogan__tricolor {
+  width: 180px;
+  height: 4px;
+  margin-bottom: 30px;
+  background: linear-gradient(
+    to right,
+    #003747 0%,
+    #003747 33.33%,
+    #eeeeee 33.33%,
+    #eeeeee 66.66%,
+    #e5243b 66.66%,
+    #e5243b 100%
+  );
+}
+
+.slogan__title {
+  margin: 0;
+  color: #003747;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.slogan__line {
+  width: 100px;
+  height: 4px;
+  margin: 30px auto 22px;
+  background: #e5243b;
+}
+
+.slogan__signature {
+  margin: 0;
+  color: #003747;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 1000px) {
+  .slogan {
+    padding: 60px 24px 50px;
+  }
+
+  .slogan__title {
+    font-size: 40px;
+  }
+
+  .slogan__signature {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 600px) {
+  .slogan {
+    padding: 40px 20px;
+  }
+
+  .slogan__title {
+    font-size: 30px;
+  }
+
+  .slogan__tricolor {
+    width: 150px;
+    margin-bottom: 24px;
+  }
+
+  .slogan__line {
+    width: 80px;
+    margin: 24px auto 18px;
+  }
+
+  .slogan__signature {
+    font-size: 20px;
+  }
+}

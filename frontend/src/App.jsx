@@ -1,4 +1,5 @@
-import { Route, Routes } from 'react-router-dom';
+import { useLayoutEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header/Header.jsx';
 import Footer from './components/Footer/Footer.jsx';
 import Home from './pages/Home/Home.jsx';
@@ -20,22 +21,87 @@ const informationPages = [
 ];
 
 export default function App() {
-  return <>
-    <Header />
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/qui-sommes-nous" element={<Presentation />} />
-      <Route path="/presentation" element={<Presentation />} />
-      <Route path="/videos" element={<ContentPage type="video" title="Nos vidéos" />} />
-      <Route path="/tracts" element={<ContentPage type="tract" title="Nos tracts" />} />
-      <Route path="/actualites" element={<ContentPage type="news" title="Actualités" />} />
-      <Route path="/communiques" element={<ContentPage type="press" title="Communiqués de presse" />} />
-      <Route path="/contact" element={<Contact />} />
-      <Route path="/espace-adherent" element={<MemberArea />} />
-      <Route path="/adherer" element={<Join />} />
-      {informationPages.map(([path, title]) => <Route key={path} path={path} element={<InfoPage title={title} />} />)}
-      <Route path="*" element={<InfoPage title="Page introuvable" description="Cette page n'existe pas." />} />
-    </Routes>
-    <Footer />
-  </>;
+  const { pathname } = useLocation();
+
+  useLayoutEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
+  }, [pathname]);
+
+  return (
+    <>
+      <Header />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+
+        <Route
+          path="/qui-sommes-nous"
+          element={<Presentation />}
+        />
+
+        <Route
+          path="/presentation"
+          element={<Presentation />}
+        />
+
+        <Route
+          path="/videos"
+          element={<ContentPage type="video" title="Nos vidéos" />}
+        />
+
+        <Route
+          path="/tracts"
+          element={<ContentPage type="tract" title="Nos tracts" />}
+        />
+
+        <Route
+          path="/actualites"
+          element={<ContentPage type="news" title="Actualités" />}
+        />
+
+        <Route
+          path="/communiques"
+          element={
+            <ContentPage
+              type="press"
+              title="Communiqués de presse"
+            />
+          }
+        />
+
+        <Route path="/contact" element={<Contact />} />
+
+        <Route
+          path="/espace-adherent"
+          element={<MemberArea />}
+        />
+
+        <Route path="/adherer" element={<Join />} />
+
+        {informationPages.map(([path, title]) => (
+          <Route
+            key={path}
+            path={path}
+            element={<InfoPage title={title} />}
+          />
+        ))}
+
+        <Route
+          path="*"
+          element={
+            <InfoPage
+              title="Page introuvable"
+              description="Cette page n'existe pas."
+            />
+          }
+        />
+      </Routes>
+
+      <Footer />
+    </>
+  );
 }
