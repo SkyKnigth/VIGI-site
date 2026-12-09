@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header/Header.jsx';
 import Footer from './components/Footer/Footer.jsx';
@@ -22,6 +22,18 @@ const informationPages = [
 
 export default function App() {
   const { pathname } = useLocation();
+  const previous = useRef(pathname);
+  useLayoutEffect(() => {
+    const titles = Object.fromEntries(informationPages);
+    const title = ({ '/presentation': 'Présentation', '/qui-sommes-nous': 'Présentation', '/videos': 'Nos vidéos', '/tracts': 'Nos tracts', '/actualites': 'Actualités', '/communiques': 'Communiqués de presse', '/contact': 'Contact', '/adherer': 'Adhérer', '/espace-adherent': 'Mon espace adhérent' })[pathname] || titles[pathname];
+    document.title = title ? `${title} | VIGI – Ministère de l’Intérieur` : 'VIGI – Ministère de l’Intérieur';
+    if (previous.current !== pathname) {
+      const main = document.querySelector('main');
+      main?.setAttribute('tabindex', '-1');
+      main?.focus({ preventScroll: true });
+    }
+    previous.current = pathname;
+  }, [pathname]);
 
   useLayoutEffect(() => {
     window.scrollTo({
@@ -33,6 +45,12 @@ export default function App() {
 
   return (
     <>
+      <button className="skip-link" type="button" onClick={() => {
+        const main = document.querySelector('main');
+        main?.setAttribute('tabindex', '-1');
+        main?.focus();
+        main?.scrollIntoView();
+      }}>Aller au contenu principal</button>
       <Header />
 
       <Routes>

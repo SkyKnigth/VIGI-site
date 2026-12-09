@@ -1,5 +1,6 @@
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import './Contact.css';
 
@@ -25,6 +26,9 @@ export default function Contact() {
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
+  const [mapAllowed, setMapAllowed] = useState(false);
+  const lastSend = useRef(0);
+  const trap = useRef(null);
 
   const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
   const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
@@ -47,13 +51,16 @@ export default function Contact() {
     event.preventDefault();
     setStatus('');
 
-    if (busy) return;
+    if (busy || trap.current?.value) return;
+    if (Date.now() - lastSend.current < 30000) { setStatus('Veuillez patienter avant un nouvel envoi.'); return; }
+    if (!form.firstName.trim() || !form.lastName.trim() || !form.message.trim() || !SUBJECTS.includes(form.subject) || (form.subject === 'Autre' && !form.otherSubject.trim())) { setStatus('Veuillez compléter tous les champs obligatoires.'); return; }
+    lastSend.current = Date.now();
 
     setBusy(true);
 
     if (!serviceId || !templateId || !publicKey) {
       setStatus(
-        'Erreur : un ou plusieurs identifiants EmailJS sont absents.'
+        'Le formulaire est momentanément indisponible.'
       );
       setBusy(false);
       return;
@@ -85,7 +92,7 @@ export default function Contact() {
         setForm(initialForm);
       } else {
         setStatus(
-          `Réponse EmailJS : ${response.status} - ${response.text}`
+          'L’envoi a échoué. Veuillez réessayer.'
         );
       }
     } catch (error) {
@@ -97,7 +104,7 @@ export default function Contact() {
         "L'envoi du message a échoué.";
 
       setStatus(
-        `Erreur EmailJS (${errorCode}) : ${errorMessage}`
+        'L’envoi a échoué. Veuillez réessayer.'
       );
     } finally {
       setBusy(false);
@@ -130,20 +137,22 @@ export default function Contact() {
                 </p>
               </div>
                 <div className="contact-map">
-                  <iframe
+                  {mapAllowed ? <iframe
                     title="Carte Google Maps – VIGI, Domont"
                     src="https://www.google.com/maps?q=7%20rue%20Descartes%2C%2095330%20Domont&output=embed"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     allowFullScreen
-                  />
+                  /> : <div className="external-preview"><p>Google Maps peut déposer des cookies.</p><button type="button" className="media-control" onClick={() => setMapAllowed(true)}>Afficher la carte</button></div>}
                 </div>
+                {mapAllowed && <button type="button" className="media-control" onClick={() => setMapAllowed(false)}>Retirer l’autorisation</button>}
             </div>
 
             <form
               className="form-panel contact-form"
               onSubmit={handleSubmit}
             >
+              <div hidden><label>Site web<input ref={trap} tabIndex={-1} autoComplete="off" /></label></div>
               <p className="contact-form__note">
                 Les champs marqués d'un * sont obligatoires.
               </p>
@@ -279,7 +288,7 @@ export default function Contact() {
 
               <p className="muted contact-form__disclaimer">
                 Les informations transmises sont utilisées
-                pour répondre à votre demande.
+                pour répondre à votre demande. Consultez notre <Link to="/confidentialite">politique de confidentialité</Link>.
               </p>
             </form>
           </section>

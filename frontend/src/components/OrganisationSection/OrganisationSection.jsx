@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './OrganisationSection.css';
 
 const base = `${import.meta.env.BASE_URL}images/`;
@@ -12,6 +13,7 @@ const organisations = [
 ];
 
 export default function OrganisationSection() {
+  const [paused, setPaused] = useState(false);
   return (
     <section className="section organisation-section">
       <div className="container">
@@ -24,7 +26,7 @@ export default function OrganisationSection() {
         </div>
 
         <div className="organisation-section__slider">
-          <div className="organisation-section__track">
+          <div className={`organisation-section__track ${paused ? 'organisation-section__track--paused' : ''}`}>
             {[0, 1].map((group) => (
               <div
                 className="organisation-section__group"
@@ -48,6 +50,7 @@ export default function OrganisationSection() {
           </div>
         </div>
 
+        <button type="button" className="media-control organisation-section__pause" onClick={() => setPaused(!paused)}>{paused ? 'Reprendre le défilement' : 'Mettre en pause'}</button>
         <div
           className="organisation-section__line"
           aria-hidden="true"

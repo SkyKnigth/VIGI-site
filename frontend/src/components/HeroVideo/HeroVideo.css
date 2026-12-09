@@ -13,3 +13,6 @@
 
 /* La vidéo occupe l'écran initial : le slogan apparaît après défilement. */
 @media(min-width: 701px) { .hero { height: calc(100svh - 138px); min-height: 600px; max-height: none; } }
+
+.hero__pause { position: absolute; bottom: 16px; right: 16px; z-index: 3; }
+@media (prefers-reduced-motion: reduce) { .hero__content, .hero__shade { transition: none; } }

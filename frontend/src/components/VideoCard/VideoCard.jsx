@@ -2,6 +2,7 @@ import { useState } from 'react';
 import './VideoCard.css';
 
 export default function VideoCard({ item }) {
+  const [allowed, setAllowed] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
 
@@ -29,7 +30,12 @@ export default function VideoCard({ item }) {
   return (
     <article className="video-card">
       <div className="video-card__media">
-        {playing && !isDailymotion ? (
+        {!allowed ? (
+          <div className="external-preview">
+            <p>Vidéo {isDailymotion ? 'Dailymotion' : 'YouTube'} : des cookies peuvent être déposés.</p>
+            <button type="button" className="media-control" onClick={() => setAllowed(true)}>Autoriser le contenu</button>
+          </div>
+        ) : playing && !isDailymotion ? (
           <iframe
             title={item.title}
             src={embedUrl}
@@ -65,6 +71,7 @@ export default function VideoCard({ item }) {
       </div>
 
       <div className="video-card__body">
+        {allowed && <button type="button" className="media-control" onClick={() => { setAllowed(false); setPlaying(false); }}>Retirer l’autorisation</button>}
         <h3>
           <a
             href={videoUrl}

@@ -7,6 +7,7 @@ export function useContent(type) {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (!type || (import.meta.env.PROD && !import.meta.env.VITE_API_URL)) { setItems([]); setLoading(false); return; }
     let active = true;
     setLoading(true);
     getContent(type)

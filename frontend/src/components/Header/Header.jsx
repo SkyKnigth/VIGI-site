@@ -15,7 +15,16 @@ export default function Header() {
   }
 
   return (
-    <header className="site-header">
+    <header className="site-header" onKeyDown={(event) => {
+      if (event.key !== 'Escape') return;
+      if (expanded) {
+        event.currentTarget.querySelector('.nav-group__trigger[aria-expanded="true"]')?.focus();
+        setExpanded('');
+      } else if (mobileOpen) {
+        event.currentTarget.querySelector('.site-header__toggle')?.focus();
+        closeMenu();
+      }
+    }}>
       <div className="site-header__inner container">
         <Link
           className="site-header__brand"

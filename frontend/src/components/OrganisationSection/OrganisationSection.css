@@ -157,3 +157,6 @@
     display: none;
   }
 }
+.organisation-section__track--paused { animation-play-state: paused; }
+.organisation-section__pause { display: block; margin: 12px auto; }
+@media (prefers-reduced-motion: reduce) { .organisation-section__pause { display: none; } }

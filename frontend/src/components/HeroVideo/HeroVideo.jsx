@@ -1,23 +1,25 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './HeroVideo.css';
 
 export default function HeroVideo() {
   const videoRef = useRef(null);
+  const [paused, setPaused] = useState(true);
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
     video.muted = true;
-    const start = () => video.play().catch(() => {});
-    start();
-    document.addEventListener('visibilitychange', start);
-    return () => document.removeEventListener('visibilitychange', start);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
   }, []);
   return (
     <section className="hero" aria-label="Présentation de VIGI">
-      <video ref={videoRef} className="hero__video" autoPlay muted loop playsInline preload="auto" poster={`${import.meta.env.BASE_URL}images/vigi-video-poster.jpg`} aria-hidden="true">
+      <video ref={videoRef} className="hero__video" muted loop playsInline preload="none" onPlay={() => setPaused(false)} onPause={() => setPaused(true)} poster={`${import.meta.env.BASE_URL}images/hero-poster.jpg`} aria-hidden="true">
         <source src={`${import.meta.env.BASE_URL}videos/vigi-accueil.mp4`} type="video/mp4" />
       </video>
+      <button type="button" className="media-control hero__pause" onClick={() => {
+        const video = videoRef.current;
+        if (video.paused) video.play().catch(() => {}); else video.pause();
+      }}>{paused ? 'Lire la vidéo de fond' : 'Mettre en pause'}</button>
       <div className="hero__shade" />
       <div className="hero__content container">
         <p className="hero__eyebrow">VIGI – Ministère de l'Intérieur</p>

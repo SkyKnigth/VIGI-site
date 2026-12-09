@@ -29,3 +29,12 @@ img, video { max-width: 100%; }
 .form-panel { max-width: 650px; padding: 30px; border: 1px solid #dce2e5; }
 @media (max-width: 900px) { .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .container { padding: 0 20px; } .section { padding: 55px 0; } }
 @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } .section-heading { align-items: flex-start; flex-direction: column; } }
+
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 9999; transform: translateY(-200%); background: #fff; color: #003747; padding: 12px; border: 2px solid #003747; }
+.skip-link:focus { transform: none; }
+main { scroll-margin-top: 150px; }
+:focus-visible { outline: 3px solid #003747; outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+.media-control { background: #003747; color: white; border: 2px solid white; border-radius: 6px; padding: 8px 14px; }
+
+.external-preview { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 100%; padding: 12px; text-align: center; color: white; background: #003747; }
+.external-preview p { margin: 0; font-size: 14px; }
