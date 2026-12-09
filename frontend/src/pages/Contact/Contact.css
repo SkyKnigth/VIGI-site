@@ -131,6 +131,29 @@
   line-height: 1.6;
 }
 
+.contact__privacy {
+  margin: 15px 0;
+  color: #52616b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.contact__privacy a {
+  color: #003747;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact__privacy a:hover {
+  color: #b51d30;
+}
+
+.contact__privacy a:focus-visible {
+  outline: 3px solid #003747;
+  outline-offset: 4px;
+}
+
 @media (max-width: 850px) {
   .contact-unified-panel {
     flex-direction: column;

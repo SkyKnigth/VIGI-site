@@ -9,6 +9,8 @@ import Presentation from './pages/Presentation.jsx';
 import Contact from './pages/Contact/Contact.jsx';
 import MemberArea from './pages/MemberArea/MemberArea.jsx';
 import Join from './pages/Join/Join.jsx';
+import LegalNotice from './pages/LegalNotice/LegalNotice.jsx';
+import PrivacyPolicy from './pages/PrivacyPolicy/PrivacyPolicy.jsx';
 
 const informationPages = [
   ['/revendications', 'Revendications'],
@@ -16,22 +18,40 @@ const informationPages = [
   ['/faq', 'Questions fréquentes'],
   ['/signaler-un-probleme', 'Signaler un problème'],
   ['/liens-utiles', 'Liens utiles'],
-  ['/mentions-legales', 'Mentions légales'],
-  ['/confidentialite', 'Confidentialité'],
 ];
+
+const pageTitles = {
+  ...Object.fromEntries(informationPages),
+  '/presentation': 'Présentation',
+  '/qui-sommes-nous': 'Présentation',
+  '/videos': 'Nos vidéos',
+  '/tracts': 'Nos tracts',
+  '/actualites': 'Actualités',
+  '/communiques': 'Communiqués de presse',
+  '/contact': 'Contact',
+  '/adherer': 'Adhérer',
+  '/espace-adherent': 'Mon espace adhérent',
+  '/mentions-legales': 'Mentions légales',
+  '/confidentialite': 'Politique de confidentialité',
+};
 
 export default function App() {
   const { pathname } = useLocation();
   const previous = useRef(pathname);
+
   useLayoutEffect(() => {
-    const titles = Object.fromEntries(informationPages);
-    const title = ({ '/presentation': 'Présentation', '/qui-sommes-nous': 'Présentation', '/videos': 'Nos vidéos', '/tracts': 'Nos tracts', '/actualites': 'Actualités', '/communiques': 'Communiqués de presse', '/contact': 'Contact', '/adherer': 'Adhérer', '/espace-adherent': 'Mon espace adhérent' })[pathname] || titles[pathname];
-    document.title = title ? `${title} | VIGI – Ministère de l’Intérieur` : 'VIGI – Ministère de l’Intérieur';
+    const title = pageTitles[pathname];
+
+    document.title = title
+      ? `${title} | VIGI – Ministère de l’Intérieur`
+      : 'VIGI – Ministère de l’Intérieur';
+
     if (previous.current !== pathname) {
       const main = document.querySelector('main');
       main?.setAttribute('tabindex', '-1');
       main?.focus({ preventScroll: true });
     }
+
     previous.current = pathname;
   }, [pathname]);
 
@@ -45,12 +65,19 @@ export default function App() {
 
   return (
     <>
-      <button className="skip-link" type="button" onClick={() => {
-        const main = document.querySelector('main');
-        main?.setAttribute('tabindex', '-1');
-        main?.focus();
-        main?.scrollIntoView();
-      }}>Aller au contenu principal</button>
+      <button
+        className="skip-link"
+        type="button"
+        onClick={() => {
+          const main = document.querySelector('main');
+          main?.setAttribute('tabindex', '-1');
+          main?.focus();
+          main?.scrollIntoView();
+        }}
+      >
+        Aller au contenu principal
+      </button>
+
       <Header />
 
       <Routes>
@@ -68,17 +95,23 @@ export default function App() {
 
         <Route
           path="/videos"
-          element={<ContentPage type="video" title="Nos vidéos" />}
+          element={
+            <ContentPage type="video" title="Nos vidéos" />
+          }
         />
 
         <Route
           path="/tracts"
-          element={<ContentPage type="tract" title="Nos tracts" />}
+          element={
+            <ContentPage type="tract" title="Nos tracts" />
+          }
         />
 
         <Route
           path="/actualites"
-          element={<ContentPage type="news" title="Actualités" />}
+          element={
+            <ContentPage type="news" title="Actualités" />
+          }
         />
 
         <Route
@@ -99,6 +132,16 @@ export default function App() {
         />
 
         <Route path="/adherer" element={<Join />} />
+
+        <Route
+          path="/mentions-legales"
+          element={<LegalNotice />}
+        />
+
+        <Route
+          path="/confidentialite"
+          element={<PrivacyPolicy />}
+        />
 
         {informationPages.map(([path, title]) => (
           <Route
