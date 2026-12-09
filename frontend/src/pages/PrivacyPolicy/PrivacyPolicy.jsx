@@ -38,7 +38,7 @@ export default function PrivacyPolicy() {
 
           <ul>
             <li>
-              <strong>Adresse :</strong> 7, rue Descartes,
+              <strong>Adresse de correspondance :</strong> 7, rue Descartes,
               95330 Domont, France
             </li>
             <li>
@@ -183,9 +183,35 @@ export default function PrivacyPolicy() {
         <section className="legal-page__section">
           <h2>8. Prestataires et services externes</h2>
 
+          <h3>Cloudflare Pages</h3>
+
+          <p>
+            Service assurant l’hébergement principal du site internet,
+            la distribution de ses contenus et la protection de son
+            infrastructure réseau.
+          </p>
+
+          <p>
+            Dans le cadre de ces services, Cloudflare peut traiter
+            certaines données techniques, notamment les adresses IP
+            et les informations relatives aux connexions.
+          </p>
+
+          <a
+            href="https://www.cloudflare.com/fr-fr/privacypolicy/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Politique de confidentialité de Cloudflare
+          </a>
+
           <h3>GitHub Pages</h3>
 
-          <p>Service assurant l’hébergement du site internet.</p>
+          <p>
+            Service assurant l’hébergement secondaire du site internet.
+            GitHub est également utilisé pour la gestion du code source
+            et le déploiement des mises à jour.
+          </p>
 
           <a
             href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement"
@@ -211,9 +237,26 @@ export default function PrivacyPolicy() {
             Politique de confidentialité d’EmailJS
           </a>
 
+          <h3>Google Gmail</h3>
+
+          <p>
+            Service de messagerie utilisé pour assurer la transmission
+            des messages envoyés depuis le formulaire de contact.
+          </p>
+
+          <a
+            href="https://policies.google.com/privacy?hl=fr"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Politique de confidentialité de Google
+          </a>
+
           <h3>YouTube</h3>
 
-          <p>Service permettant la consultation de contenus vidéo.</p>
+          <p>
+            Service permettant la consultation de contenus vidéo.
+          </p>
 
           <a
             href="https://policies.google.com/privacy?hl=fr"
@@ -225,7 +268,9 @@ export default function PrivacyPolicy() {
 
           <h3>Dailymotion</h3>
 
-          <p>Service permettant la consultation de contenus vidéo.</p>
+          <p>
+            Service permettant la consultation de contenus vidéo.
+          </p>
 
           <a
             href="https://www.dailymotion.com/legal/privacy"
@@ -238,8 +283,8 @@ export default function PrivacyPolicy() {
           <h3>Google Maps</h3>
 
           <p>
-            Service permettant l’affichage de cartes
-            géographiques interactives.
+            Service permettant l’affichage de cartes géographiques
+            interactives après autorisation de l’utilisateur.
           </p>
 
           <a
@@ -309,7 +354,8 @@ export default function PrivacyPolicy() {
 
           <p>
             Le site peut utiliser des cookies et des technologies
-            similaires nécessaires à son fonctionnement.
+            similaires nécessaires à son fonctionnement et
+            à sa sécurité.
           </p>
 
           <p>
@@ -330,6 +376,12 @@ export default function PrivacyPolicy() {
             et retirer son consentement à tout moment,
             aussi facilement qu’il l’a accordé.
           </p>
+
+          <p>
+            Pour Google Maps, l’utilisateur peut retirer son
+            autorisation directement depuis la page de contact,
+            à l’aide du bouton prévu à cet effet.
+          </p>
         </section>
 
         <section className="legal-page__section">
@@ -348,6 +400,11 @@ export default function PrivacyPolicy() {
             <li>La modification non autorisée ;</li>
             <li>Les utilisations abusives.</li>
           </ul>
+
+          <p>
+            Les communications avec le site sont protégées
+            par le protocole HTTPS.
+          </p>
         </section>
 
         <section className="legal-page__section">
@@ -366,7 +423,10 @@ export default function PrivacyPolicy() {
             <li>D’un droit à la limitation du traitement ;</li>
             <li>D’un droit d’opposition ;</li>
             <li>D’un droit à la portabilité ;</li>
-            <li>Du droit de retirer son consentement.</li>
+            <li>
+              Du droit de retirer son consentement lorsque
+              le traitement repose sur celui-ci.
+            </li>
           </ul>
 
           <p>
@@ -424,7 +484,7 @@ export default function PrivacyPolicy() {
         </section>
 
         <p className="legal-page__updated">
-          Dernière mise à jour : 9 décembre 2026.
+          Dernière mise à jour : 10 décembre 2026.
         </p>
 
       </div>

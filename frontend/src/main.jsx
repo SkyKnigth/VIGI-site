@@ -1,13 +1,32 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { HashRouter } from 'react-router-dom';
+import { BrowserRouter, HashRouter } from 'react-router-dom';
 import App from './App.jsx';
 import './styles/global.css';
 
+const isGitHubPages =
+  import.meta.env.BASE_URL === '/VIGI-site/';
+
+const Router = isGitHubPages
+  ? HashRouter
+  : BrowserRouter;
+
+if (
+  !isGitHubPages &&
+  window.location.pathname === '/' &&
+  window.location.hash.startsWith('#/')
+) {
+  const path = window.location.hash.slice(1);
+
+  if (!path.startsWith('//')) {
+    window.history.replaceState(null, '', path);
+  }
+}
+
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <HashRouter>
+    <Router>
       <App />
-    </HashRouter>
+    </Router>
   </React.StrictMode>
 );

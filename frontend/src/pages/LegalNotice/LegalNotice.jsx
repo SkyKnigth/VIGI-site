@@ -27,7 +27,7 @@ export default function LegalNotice() {
               <strong>Dénomination :</strong> VIGI – Ministère de l’Intérieur
             </li>
             <li>
-              <strong>Siège social :</strong> 7, rue Descartes,
+              <strong>Adresse de correspondance :</strong> 7, rue Descartes,
               95330 Domont, France
             </li>
             <li>
@@ -52,8 +52,41 @@ export default function LegalNotice() {
           <h2>2. Hébergement</h2>
 
           <p>
-            Le site est hébergé par GitHub, Inc.,
-            au moyen du service GitHub Pages.
+            Le site internet est hébergé principalement par
+            Cloudflare, Inc., au moyen du service Cloudflare Pages.
+          </p>
+
+          <ul>
+            <li>
+              <strong>Hébergeur :</strong> Cloudflare, Inc.
+            </li>
+            <li>
+              <strong>Adresse :</strong> 101 Townsend Street,
+              San Francisco, CA 94107, États-Unis
+            </li>
+            <li>
+              <strong>Téléphone :</strong>{' '}
+              <a href="tel:+16503198930">
+                +1 (650) 319-8930
+              </a>
+            </li>
+            <li>
+              <strong>Site internet :</strong>{' '}
+              <a
+                href="https://www.cloudflare.com/fr-fr/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                www.cloudflare.com
+              </a>
+            </li>
+          </ul>
+
+          <h3>Hébergement secondaire</h3>
+
+          <p>
+            Une version secondaire du site est également hébergée
+            par GitHub, Inc., au moyen du service GitHub Pages.
           </p>
 
           <ul>
@@ -196,7 +229,7 @@ export default function LegalNotice() {
         </section>
 
         <p className="legal-page__updated">
-          Dernière mise à jour : 9 décembre 2026.
+          Dernière mise à jour : 10 décembre 2026.
         </p>
 
       </div>
