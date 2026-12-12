@@ -1,13 +1,31 @@
 import { useEffect, useRef, useState } from 'react';
-import * as pdfjs from 'pdfjs-dist';
-import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import './PdfPreview.css';
 
-pdfjs.GlobalWorkerOptions.workerSrc = pdfWorker;
+let pdfjsPromise;
+
+function loadPdfjs() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = Promise.all([
+      import('pdfjs-dist'),
+      import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
+    ])
+      .then(([pdfjs, worker]) => {
+        pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
+        return pdfjs;
+      })
+      .catch((error) => {
+        pdfjsPromise = undefined;
+        throw error;
+      });
+  }
+
+  return pdfjsPromise;
+}
 
 export default function PdfPreview({ url, title }) {
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
+
   const [visible, setVisible] = useState(false);
   const [status, setStatus] = useState('loading');
 
@@ -33,21 +51,32 @@ export default function PdfPreview({ url, title }) {
     if (!visible || !url) return;
 
     let cancelled = false;
+    let loadingTask;
     let renderTask;
 
     setStatus('loading');
 
-    const loadingTask = pdfjs.getDocument(url);
-
     async function renderPdf() {
       try {
+        const pdfjs = await loadPdfjs();
+
+        if (cancelled) return;
+
+        loadingTask = pdfjs.getDocument(url);
+
         const pdf = await loadingTask.promise;
+
+        if (cancelled) return;
+
         const page = await pdf.getPage(1);
 
         if (cancelled || !canvasRef.current) return;
 
         const canvas = canvasRef.current;
-        const originalViewport = page.getViewport({ scale: 1 });
+
+        const originalViewport = page.getViewport({
+          scale: 1,
+        });
 
         const viewport = page.getViewport({
           scale: 1000 / originalViewport.width,
@@ -67,8 +96,9 @@ export default function PdfPreview({ url, title }) {
         if (!cancelled) {
           setStatus('ready');
         }
-      } catch {
+      } catch (error) {
         if (!cancelled) {
+          console.error('Erreur de chargement du PDF :', error);
           setStatus('error');
         }
       }
@@ -79,7 +109,7 @@ export default function PdfPreview({ url, title }) {
     return () => {
       cancelled = true;
       renderTask?.cancel();
-      loadingTask.destroy().catch(() => {});
+      loadingTask?.destroy().catch(() => {});
     };
   }, [url, visible]);
 
