@@ -332,6 +332,24 @@ main.content-page.container {
   text-transform: uppercase;
 }
 
+.tract-detail__document {
+  height: auto;
+  min-height: 0;
+  background: #fff;
+}
+
+.tract-detail__document > a {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+}
+
+.tract-detail__document .pdf-preview {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 210 / 297;
+}
+
 @media (max-width: 1000px) {
   .content-page__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

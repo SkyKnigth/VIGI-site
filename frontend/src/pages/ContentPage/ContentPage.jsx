@@ -1,14 +1,13 @@
+import { useLayoutEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { useContent } from '../../hooks/useContent.js';
 import TractCard from '../../components/TractCard/TractCard.jsx';
 import VideoCard from '../../components/VideoCard/VideoCard.jsx';
+import PdfPreview from '../../components/PdfPreview/PdfPreview.jsx';
 import { VIDEOS, TRACTS, sortContent } from '../../data/content.js';
 import './ContentPage.css';
 
-const sortedVideos = sortContent(VIDEOS);
-const sortedTracts = sortContent(TRACTS);
-
-export default function ContentPage({ type }) {
+export default function ContentPage({ type, title }) {
   const isVideo = type === 'video';
   const isTract = type === 'tract';
 
@@ -24,19 +23,37 @@ export default function ContentPage({ type }) {
     ? TRACTS.find((item) => item.id === selectedTractId)
     : null;
 
+  useLayoutEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
+  }, [selectedTractId, type]);
+
   if (isTract && selectedTract) {
     return (
       <main className="content-page container">
-        <Link to="?" className="tract-detail__back">
+        <Link
+          to="/tracts"
+          className="tract-detail__back"
+        >
           ← Retour à nos tracts
         </Link>
 
         <section className="tract-detail">
           <div className="tract-detail__document">
-            <iframe
-              src={`${selectedTract.external_url}#toolbar=0&navpanes=0&view=Fit`}
-              title={selectedTract.title}
-            />
+            <a
+              href={selectedTract.external_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Ouvrir le PDF : ${selectedTract.title}`}
+            >
+              <PdfPreview
+                url={selectedTract.external_url}
+                title={selectedTract.title}
+              />
+            </a>
           </div>
 
           <div className="tract-detail__info">
@@ -76,35 +93,37 @@ export default function ContentPage({ type }) {
   }
 
   const items = isVideo
-    ? sortedVideos
+    ? sortContent(VIDEOS)
     : isTract
-      ? sortedTracts
+      ? sortContent(TRACTS)
       : contentItems;
 
-  const title = isVideo
-    ? 'Nos vidéos'
-    : isTract
-      ? 'Nos tracts'
-      : 'Nos publications';
+  const pageTitle =
+    title ||
+    (isVideo
+      ? 'Nos vidéos'
+      : isTract
+        ? 'Nos tracts'
+        : 'Nos publications');
 
   return (
     <main className="content-page container">
-      <h1 className={isVideo || isTract ? 'content-page__main-title' : ''}>
-        {title}
+      <h1
+        className={
+          isVideo || isTract
+            ? 'content-page__main-title'
+            : ''
+        }
+      >
+        {pageTitle}
       </h1>
 
       <div className="content-page__grid">
         {items.map((item) =>
           isVideo ? (
-            <VideoCard
-              key={item.id}
-              item={item}
-            />
+            <VideoCard key={item.id} item={item} />
           ) : (
-            <TractCard
-              key={item.id}
-              item={item}
-            />
+            <TractCard key={item.id} item={item} />
           )
         )}
       </div>

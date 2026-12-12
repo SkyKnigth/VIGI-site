@@ -9,12 +9,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "vite": "^6.1.0",
+    "@emailjs/browser": "^4.4.1",
+    "lucide-react": "^0.468.0",
+    "pdfjs-dist": "^5.6.205",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.1.0",
-    "lucide-react": "^0.468.0",
-    "@emailjs/browser": "^4.4.1"
+    "vite": "^6.1.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4"

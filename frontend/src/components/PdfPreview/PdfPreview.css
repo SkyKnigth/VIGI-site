@@ -1,0 +1,28 @@
+.pdf-preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff;
+  pointer-events: none;
+}
+
+.pdf-preview canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pdf-preview canvas[hidden] {
+  display: none;
+}
+
+.pdf-preview__message {
+  padding: 20px;
+  color: #687783;
+  font-size: 14px;
+  text-align: center;
+}
