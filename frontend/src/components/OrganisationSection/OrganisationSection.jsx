@@ -4,12 +4,12 @@ import './OrganisationSection.css';
 const base = `${import.meta.env.BASE_URL}images/`;
 
 const organisations = [
-  { name: 'Renseignement', image: 'renseignement.png' },
-  { name: 'CRS', image: 'crs.png' },
+  { name: 'Renseignement', image: 'renseignement.webp' },
+  { name: 'CRS', image: 'crs.webp' },
   { name: 'EU.Pol', image: 'logo-eupol.png' },
-  { name: 'Police aux frontières', image: 'paf.png' },
-  { name: 'Police judiciaire', image: 'pj.png' },
-  { name: 'Préfecture', image: 'prefecture.png' },
+  { name: 'Police aux frontières', image: 'paf.webp' },
+  { name: 'Police judiciaire', image: 'pj.webp' },
+  { name: 'Préfecture', image: 'prefecture.webp' },
 ];
 
 export default function OrganisationSection() {

@@ -83,7 +83,7 @@ const events = [
         alt: 'Congrès VIGI 2026, première photographie',
       },
       {
-        src: `${base}images/evenements/congres-vigi-2.jpg`,
+        src: `${base}images/evenements/congres-vigi-2.webp`,
         alt: 'Congrès VIGI 2026, deuxième photographie',
       },
     ],
@@ -95,11 +95,11 @@ const events = [
     text: 'Sous l’impulsion de son secrétaire général, Jérôme Gigou, VIGI renforce sa présence à l’échelle européenne en rejoignant EU.Pol, la Fédération européenne des syndicats de police. Cette adhésion permet de développer les échanges avec d’autres organisations européennes et de porter les préoccupations des personnels au-delà des frontières françaises.',
     images: [
       {
-        src: `${base}images/evenements/eupol-vigi-1.jpg`,
+        src: `${base}images/evenements/eupol-vigi-1.webp`,
         alt: 'Rencontre européenne de VIGI, première photographie',
       },
       {
-        src: `${base}images/evenements/eupol-vigi-2.jpg`,
+        src: `${base}images/evenements/eupol-vigi-2.webp`,
         alt: 'Rencontre européenne de VIGI, deuxième photographie',
       },
     ],
@@ -187,7 +187,7 @@ export default function Presentation() {
         <aside className="presentation-secretary">
           <div className="presentation-avatar">
             <img
-              src={`${base}images/jerome-gigou.png`}
+              src={`${base}images/jerome-gigou.webp`}
               alt="Portrait de Jérôme Gigou"
               className="presentation-secretary-photo"
             />
