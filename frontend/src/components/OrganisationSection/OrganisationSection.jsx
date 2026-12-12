@@ -14,11 +14,18 @@ const organisations = [
 
 export default function OrganisationSection() {
   const [paused, setPaused] = useState(false);
+
   return (
-    <section className="section organisation-section">
+    <section
+      className="section organisation-section"
+      aria-labelledby="organisation-title"
+    >
       <div className="container">
         <div className="organisation-section__heading">
-          <h2>L’organisme en images</h2>
+          <h2 id="organisation-title">
+            L’organisme en images
+          </h2>
+
           <div
             className="organisation-section__tricolor"
             aria-hidden="true"
@@ -26,7 +33,9 @@ export default function OrganisationSection() {
         </div>
 
         <div className="organisation-section__slider">
-          <div className={`organisation-section__track ${paused ? 'organisation-section__track--paused' : ''}`}>
+          <div
+            className={`organisation-section__track ${paused ? 'organisation-section__track--paused' : ''}`}
+          >
             {[0, 1].map((group) => (
               <div
                 className="organisation-section__group"
@@ -40,8 +49,9 @@ export default function OrganisationSection() {
                   >
                     <img
                       src={`${base}${organisation.image}`}
-                      alt={organisation.name}
+                      alt={group === 0 ? organisation.name : ''}
                       loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 ))}
@@ -50,7 +60,16 @@ export default function OrganisationSection() {
           </div>
         </div>
 
-        <button type="button" className="media-control organisation-section__pause" onClick={() => setPaused(!paused)}>{paused ? 'Reprendre le défilement' : 'Mettre en pause'}</button>
+        <button
+          type="button"
+          className="media-control organisation-section__pause"
+          onClick={() => setPaused((previous) => !previous)}
+        >
+          {paused
+            ? 'Reprendre le défilement'
+            : 'Mettre en pause'}
+        </button>
+
         <div
           className="organisation-section__line"
           aria-hidden="true"

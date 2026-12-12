@@ -7,16 +7,27 @@ export default function VideoSection() {
   const videos = sortContent(VIDEOS).slice(0, 3);
 
   return (
-    <section className="section video-section" id="nos-videos">
+    <section
+      className="section video-section"
+      id="nos-videos"
+      aria-labelledby="video-section-title"
+    >
       <div className="container">
         <div className="section-heading">
-          <h2 className="display-title">
+          <h2
+            className="display-title"
+            id="video-section-title"
+          >
             <span className="title-mark">
               Les news en vidéos
             </span>
           </h2>
 
-          <Link className="btn" to="/videos">
+          <Link
+            className="btn"
+            to="/videos"
+            aria-label="Découvrir toutes les vidéos du syndicat VIGI"
+          >
             Nos vidéos
           </Link>
         </div>

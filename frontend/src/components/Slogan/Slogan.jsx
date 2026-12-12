@@ -21,7 +21,7 @@ export default function Slogan() {
         />
 
         <p className="slogan__signature">
-          VIGI – Un engagement au service des personnels.
+          Syndicat VIGI – Un engagement au service des personnels.
         </p>
       </div>
     </section>

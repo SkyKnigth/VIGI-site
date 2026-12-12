@@ -20,32 +20,11 @@ const informationPages = [
   ['/liens-utiles', 'Liens utiles'],
 ];
 
-const pageTitles = {
-  ...Object.fromEntries(informationPages),
-  '/presentation': 'Présentation',
-  '/qui-sommes-nous': 'Présentation',
-  '/videos': 'Nos vidéos',
-  '/tracts': 'Nos tracts',
-  '/actualites': 'Actualités',
-  '/communiques': 'Communiqués de presse',
-  '/contact': 'Contact',
-  '/adherer': 'Adhérer',
-  '/espace-adherent': 'Mon espace adhérent',
-  '/mentions-legales': 'Mentions légales',
-  '/confidentialite': 'Politique de confidentialité',
-};
-
 export default function App() {
   const { pathname } = useLocation();
   const previous = useRef(pathname);
 
   useLayoutEffect(() => {
-    const title = pageTitles[pathname];
-
-    document.title = title
-      ? `${title} | VIGI – Ministère de l’Intérieur`
-      : 'VIGI – Ministère de l’Intérieur';
-
     if (previous.current !== pathname) {
       const main = document.querySelector('main');
       main?.setAttribute('tabindex', '-1');

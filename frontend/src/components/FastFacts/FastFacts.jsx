@@ -37,12 +37,18 @@ const indicators = [
 
 export default function FastFacts() {
   return (
-    <section className="section facts container">
-      <h2>Nos engagements</h2>
+    <section
+      className="section facts container"
+      aria-labelledby="facts-title"
+    >
+      <h2 id="facts-title">
+        Nos engagements
+      </h2>
 
       <p className="facts__intro">
-        Des revendications concrètes pour défendre les personnels
-        et améliorer leurs conditions de travail.
+        Le syndicat VIGI porte des revendications concrètes
+        pour défendre les personnels du ministère de
+        l’Intérieur et améliorer leurs conditions de travail.
       </p>
 
       <div className="facts__grid">
@@ -56,6 +62,7 @@ export default function FastFacts() {
             />
 
             <h3>{label}</h3>
+
             <p>{text}</p>
           </article>
         ))}
