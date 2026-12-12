@@ -1,4 +1,3 @@
-import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
@@ -7,6 +6,7 @@ if (process.env.CF_PAGES !== '1') {
   console.log('Pré-rendu ignoré : compilation hors Cloudflare Pages.');
   process.exit(0);
 }
+const { chromium } = await import('playwright');
 
 const routes = [
   '/',
